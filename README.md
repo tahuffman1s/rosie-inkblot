@@ -50,23 +50,23 @@ through a temporary file after every mark. A missing or unreadable file is a fre
 
 From the simulator (`INKBLOT_DEMO=<scene>`, scripts in `sim/`, fixed day 2026-12-21).
 
-![home](../../docs/screenshots/inkblot-home.png)
-![home-played](../../docs/screenshots/inkblot-home-played.png)
-![gallery](../../docs/screenshots/inkblot-gallery.png)
-![play](../../docs/screenshots/inkblot-play.png)
-![small](../../docs/screenshots/inkblot-small.png)
-![hint](../../docs/screenshots/inkblot-hint.png)
-![mistake](../../docs/screenshots/inkblot-mistake.png)
-![found](../../docs/screenshots/inkblot-found.png)
-![blot](../../docs/screenshots/inkblot-blot.png)
-![help](../../docs/screenshots/inkblot-help.png)
-![noclock](../../docs/screenshots/inkblot-noclock.png)
+![home](docs/screenshots/inkblot-home.png)
+![home-played](docs/screenshots/inkblot-home-played.png)
+![gallery](docs/screenshots/inkblot-gallery.png)
+![play](docs/screenshots/inkblot-play.png)
+![small](docs/screenshots/inkblot-small.png)
+![hint](docs/screenshots/inkblot-hint.png)
+![mistake](docs/screenshots/inkblot-mistake.png)
+![found](docs/screenshots/inkblot-found.png)
+![blot](docs/screenshots/inkblot-blot.png)
+![help](docs/screenshots/inkblot-help.png)
+![noclock](docs/screenshots/inkblot-noclock.png)
 
 Regenerate one:
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) \
-  INKBLOT_DEMO=play ROSIE_SIM_SCRIPT=apps/inkblot/sim/play.txt ROSIE_SIM_OUT=out.png \
+  INKBLOT_DEMO=play ROSIE_SIM_SCRIPT=sim/play.txt ROSIE_SIM_OUT=out.png \
   cargo run -p rosie-inkblot
 ```
 
@@ -85,3 +85,10 @@ Sim only; not yet run on the device.
 `grid` (pictures, clues, the board), `solve` (the line solver, hints), `puzzles` (the drawn
 pictures), `blot` (blots and what is seen in them), `store` (what is saved), `ui` (state and
 messages; `views` the screens; `widgets` the board and the pictures; `demo` scenes).
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.
